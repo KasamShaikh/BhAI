@@ -45,11 +45,18 @@ with GitHub Pages; this configuration assumes the repository is named
 update `basePath` in `next.config.ts`.
 `npm start` is not supported with static export.
 
-The contact form, admin inbox, API routes, SQLite storage, and email
-notifications are disabled for the static version. The original form and
-dashboard are preserved in `app/_disabled/`, and the API routes in `app/_api/`.
-To restore them, move them back to their original routes and remove the static
-export configuration; they require a server and suitable persistent storage.
+The admin inbox, API routes, SQLite storage, and email notifications are
+disabled for the static version. The contact form instead submits through
+[Web3Forms](https://web3forms.com), which emails each message to the address the
+access key was registered with. To switch it on, paste the access key into
+`lib/web3forms.ts` (keys are safe to be public, but are locked to the domain
+they were created for). Until a key is set, the form shows a "not switched on
+yet" notice and sending is disabled.
+
+The original server-based form and dashboard are preserved in `app/_disabled/`,
+and the API routes in `app/_api/`. To restore them, move them back to their
+original routes and remove the static export configuration; they require a
+server and suitable persistent storage.
 
 Keep `.env.local` and `data/` private: they may contain credentials and
 inquiries. They are excluded by `.gitignore`, but check before publishing.
@@ -82,7 +89,7 @@ bhai-website/
 
 - Responsive, learning-first homepage
 - Learning paths, practical guidance, and community-focused sections
-- Static contact and admin notices while server features are disabled
+- Contact form powered by Web3Forms (static-friendly); admin inbox paused
 - SEO metadata and modular React components
 
 ## License
