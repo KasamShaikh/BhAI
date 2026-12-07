@@ -18,6 +18,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { WEB3FORMS_ENDPOINT, WEB3FORMS_KEY } from "@/lib/web3forms";
+import SocialLinks from "@/components/SocialLinks";
 
 const inputClass =
   "w-full rounded-xl border border-brand-line bg-brand-paper/60 px-4 py-3.5 text-brand-ink outline-none transition placeholder:text-brand-muted/70 focus:border-brand-purple focus:ring-4 focus:ring-brand-purple/10";
@@ -183,6 +184,13 @@ export default function ContactPage() {
                   Team sessions
                 </span>
               </div>
+            </div>
+
+            <div className="mt-6">
+              <p className="mb-3 text-sm font-semibold text-brand-ink">
+                Prefer to connect elsewhere?
+              </p>
+              <SocialLinks />
             </div>
 
             <p className="mt-6 flex items-center gap-2 text-sm text-brand-muted">

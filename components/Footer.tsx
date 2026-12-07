@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Heart } from "lucide-react";
+import SocialLinks from "@/components/SocialLinks";
 
 const links = [
   { label: "Learning paths", href: "#paths" },
@@ -29,6 +30,10 @@ export default function Footer() {
             A friendly place to make sense of AI, build something useful, and
             keep learning at your own pace.
           </p>
+          <p className="mb-3 mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-brand-ink">
+            Follow Bhai
+          </p>
+          <SocialLinks />
         </div>
 
         <div className="flex flex-wrap gap-x-6 gap-y-3 md:justify-end">
