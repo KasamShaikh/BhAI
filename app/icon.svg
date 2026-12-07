@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#aa4b2c"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a1128"/>
+      <stop offset="100%" stop-color="#0f0a1a"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="196" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="url(#ring)" stroke-width="14"/>
+  <text x="200" y="244" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-weight="800" font-style="italic" font-size="112"><tspan fill="#ffffff">BH</tspan><tspan fill="#f97316">AI</tspan></text>
+</svg>
