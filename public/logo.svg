@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#aa4b2c"/>
+      <stop offset="50%" style="stop-color:#f97316"/>
+      <stop offset="100%" style="stop-color:#f97316"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#aa4b2c;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#f97316;stop-opacity:0.1"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#1a1128"/>
+      <stop offset="100%" style="stop-color:#0f0a1a"/>
+    </radialGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="200" cy="200" r="195" fill="url(#bg)"/>
+  <!-- Glow ring -->
+  <circle cx="200" cy="200" r="185" fill="none" stroke="url(#ring)" stroke-width="4" opacity="0.8"/>
+  <circle cx="200" cy="200" r="178" fill="none" stroke="url(#glow)" stroke-width="12" opacity="0.4"/>
+  <!-- BH text -->
+  <text x="105" y="225" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="100" fill="white" font-style="italic">BH</text>
+  <!-- dot -->
+  <circle cx="237" cy="185" r="6" fill="#aa4b2c"/>
+  <!-- AI text -->
+  <text x="245" y="225" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="100" fill="url(#ring)">AI</text>
+  <!-- Tagline -->
+  <text x="200" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#fdba74" text-anchor="middle">Your AI Companion.</text>
+  <text x="200" y="305" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#fdba74" text-anchor="middle" font-style="italic">Always With You.</text>
+</svg>
