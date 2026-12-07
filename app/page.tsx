@@ -1,25 +1,17 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import About from "@/components/About";
-import HowItWorks from "@/components/HowItWorks";
-import SocialProof from "@/components/SocialProof";
-import CallToAction from "@/components/CallToAction";
-import Footer from "@/components/Footer";
+import Hero from "@/components/home/Hero";
+import Overview from "@/components/home/Overview";
+import Pillars from "@/components/home/Pillars";
+import PathsPreview from "@/components/home/PathsPreview";
+import AskCta from "@/components/home/AskCta";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Services />
-        <About />
-        <HowItWorks />
-        <SocialProof />
-        <CallToAction />
-      </main>
-      <Footer />
-    </>
+    <main id="main">
+      <Hero />
+      <Overview />
+      <Pillars />
+      <PathsPreview />
+      <AskCta />
+    </main>
   );
 }

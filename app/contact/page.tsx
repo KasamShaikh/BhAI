@@ -83,7 +83,7 @@ export default function ContactPage() {
 
   if (status === "success") {
     return (
-      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-brand-paper px-5 py-16">
+      <main id="main" className="relative flex min-h-screen items-center justify-center overflow-hidden bg-brand-paper px-5 pb-16 pt-32">
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-mint blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-brand-lilac blur-3xl" />
         <section className="relative w-full max-w-xl rounded-[2rem] border border-brand-line bg-white px-7 py-12 text-center shadow-[0_24px_80px_rgba(30,48,54,0.08)] sm:px-12 sm:py-16">
@@ -110,35 +110,12 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-brand-paper px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-8">
+    <main id="main" className="relative min-h-screen overflow-hidden bg-brand-paper px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-36">
       <div className="pointer-events-none absolute -right-40 top-20 h-[30rem] w-[30rem] rounded-full bg-brand-mint/80 blur-3xl" />
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-brand-lilac/70 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl">
-        <header className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3" aria-label="Bhai home">
-            <img
-              src={`${process.env.NEXT_PUBLIC_BASE_PATH}/logo.svg`}
-              alt=""
-              width={44}
-              height={44}
-              className="h-10 w-10 rounded-full object-cover"
-            />
-            <span className="text-lg font-semibold tracking-tight text-brand-ink">
-              Bhai<span className="text-brand-purple">.</span>
-            </span>
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-brand-line bg-white/80 px-4 py-2.5 text-sm font-medium text-brand-ink transition hover:border-brand-purple/40 hover:text-brand-purple"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">Back to home</span>
-            <span className="sm:hidden">Home</span>
-          </Link>
-        </header>
-
-        <div className="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <section className="pt-2 lg:pt-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-line bg-white/80 px-4 py-2 text-sm font-medium text-brand-ink">
               <Heart className="h-4 w-4 fill-brand-orange text-brand-orange" />
@@ -153,6 +130,13 @@ export default function ContactPage() {
             <p className="mt-6 max-w-lg text-lg leading-8 text-brand-muted">
               Tell us what you’re learning, building, or figuring out. We’ll
               help you find a useful next step.
+            </p>
+            <p className="mt-3 max-w-lg text-sm leading-6 text-brand-muted">
+              Just want a quick explanation of an AI concept?{" "}
+              <Link href="/ask/" className="font-semibold text-brand-purple hover:text-brand-ink">
+                Try the Ask Bhai chat
+              </Link>
+              .
             </p>
 
             <div className="mt-10 rounded-3xl border border-brand-line bg-white p-6 sm:p-7">

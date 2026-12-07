@@ -1,35 +1,64 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { POSITIONING, SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
+import { OG_IMAGE } from "@/lib/seo";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const title = `${SITE_NAME} | ${TAGLINE}`;
 
 export const metadata: Metadata = {
-  title: "Bhai - Your AI Companion | Learn, Build & Grow with AI",
-  description:
-    "Bhai simplifies AI, helps you learn step-by-step, and builds with you — like a brother would. Not just AI, a brother who's got your back.",
+  metadataBase: new URL(`${SITE_URL}/`),
+  title: { default: title, template: `%s | ${SITE_NAME}` },
+  description: POSITIONING,
+  applicationName: SITE_NAME,
   keywords: [
-    "AI companion",
+    "Bhai.AI",
     "learn AI",
-    "AI mentorship",
-    "AI consulting",
-    "build with AI",
-    "Bhai AI",
-    "AI guide",
     "AI for beginners",
+    "generative AI",
+    "prompt engineering",
+    "AI agents",
+    "RAG",
+    "enterprise AI",
+    "responsible AI",
   ],
-  authors: [{ name: "Bhai" }],
+  authors: [{ name: "Kasam Shaikh" }],
+  alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
-    title: "Bhai — Your AI Companion",
-    description:
-      "AI can feel overwhelming. You don't have to do it alone. Bhai simplifies AI, guides you step-by-step, and builds with you.",
+    title,
+    description: POSITIONING,
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
     type: "website",
     locale: "en_US",
-    siteName: "Bhai AI",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bhai — Your AI Companion",
-    description:
-      "Not just AI. A brother who's got your back. Learn, build, and grow with Bhai.",
+    title,
+    description: POSITIONING,
+    images: [OG_IMAGE.url],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f7f7f2",
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  description: POSITIONING,
 };
 
 export default function RootLayout({
@@ -38,20 +67,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="antialiased">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
+    <html lang="en" className={`${inter.variable} antialiased`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-full bg-brand-ink px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        {children}
+        <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>{children}</body>
+      </body>
     </html>
   );
 }

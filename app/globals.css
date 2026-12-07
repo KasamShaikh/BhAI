@@ -9,17 +9,11 @@
   --color-brand-warm: #fbbf24;
   --color-brand-ink: #1d3038;
   --color-brand-paper: #f7f7f2;
-  --color-brand-muted: #637176;
+  --color-brand-muted: #5a676c;
   --color-brand-line: #e2e5df;
   --color-brand-lilac: #f8e9e2;
   --color-brand-mint: #e2f0e9;
-  --color-brand-dark: #0f0a1a;
-  --color-brand-dark-card: #1a1128;
-  --color-brand-dark-surface: #231839;
-}
-
-:root {
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -38,4 +32,22 @@ body {
 ::selection {
   background: #f3d5c7;
   color: #1d3038;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-purple);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
