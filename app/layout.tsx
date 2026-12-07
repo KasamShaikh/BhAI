@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bhai — Your AI Companion | Learn, Build & Grow with AI",
+  title: "Bhai - Your AI Companion | Learn, Build & Grow with AI",
   description:
     "Bhai simplifies AI, helps you learn step-by-step, and builds with you — like a brother would. Not just AI, a brother who's got your back.",
   keywords: [

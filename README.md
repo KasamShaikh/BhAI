@@ -1,4 +1,4 @@
-# Bhai — Your AI Companion
+# Bhai - Your AI Companion
 
 > Not just AI. A brother who's got your back.
 
