@@ -1,6 +1,7 @@
 import { BookOpenText, Building2, Cloud, Mic, Users } from "lucide-react";
 import { ButtonLink, Eyebrow, PageHero, SectionHeading } from "@/components/ui";
 import SocialLinks from "@/components/SocialLinks";
+import { assetPath } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -93,12 +94,13 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <Eyebrow>Founder</Eyebrow>
-            <div
-              aria-hidden="true"
-              className="mt-5 flex h-24 w-24 items-center justify-center rounded-full bg-brand-lilac text-3xl font-semibold text-brand-purple"
-            >
-              KS
-            </div>
+            <img
+              src={assetPath("/kasam-shaikh.jpg")}
+              alt="Portrait of Kasam Shaikh"
+              width={480}
+              height={480}
+              className="mt-5 h-32 w-32 rounded-full border border-brand-line object-cover shadow-md"
+            />
             <h2 id="founder" className="mt-5 text-3xl font-semibold tracking-tight text-brand-ink">
               Kasam Shaikh
             </h2>
